@@ -40,4 +40,3 @@ This document serves as a central index for all tools, projects, and resources m
 - [x] Link to a write-up explaining [the importance of small, frequent transactions](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/tollgate-quaterly-reports/tree/master/elaborate/first_draft/automation_of_purchases.md)
 - [ ] Create Mermaid diagrams for noDNS workflow
 - [x] Link to the initial implementations of the [VPN](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/micro-vpn-ansible) and [server](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.damus.io/paygress) components for noDNS "behind-a-NAT" use case
-- [ ] Connect the concept of Data Measurement to the "Bootstrapping without eCash" section
