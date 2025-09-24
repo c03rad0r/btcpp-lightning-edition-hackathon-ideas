@@ -36,8 +36,8 @@ This document serves as a central index for all tools, projects, and resources m
 ## 4. To-Do Items for Link Collection
 - [x] Find the [bash command string](https://github.com/OpenTollGate/tollgate-module-basic-go/issues/19) from Gio at battle mesh
 - [ ] Link the Ansible scripts and `pytest` examples for CDK
-- [ ] Link to the existing mobile app project
-- [ ] Link to a write-up explaining the importance of small, frequent transactions
+- [x] Link to the [existing mobile app](https://github.com/hvmelo/tollgate_app) project
+- [x] Link to a write-up explaining [the importance of small, frequent transactions](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/tollgate-quaterly-reports/tree/master/elaborate/first_draft/automation_of_purchases.md)
 - [ ] Create Mermaid diagrams for noDNS workflow
-- [ ] Link to the initial implementations of the VPN and server components for noDNS "behind-a-NAT" use case
+- [x] Link to the initial implementations of the [VPN](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/micro-vpn-ansible) and [server](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.damus.io/paygress) components for noDNS "behind-a-NAT" use case
 - [ ] Connect the concept of Data Measurement to the "Bootstrapping without eCash" section
