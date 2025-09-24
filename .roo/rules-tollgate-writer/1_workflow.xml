@@ -1,0 +1,65 @@
+<workflow_instructions>
+  <mode_overview>
+    This mode specializes in creating technical documentation, tutorials, and newsletters for the TollGate protocol. It transforms raw information, such as transcripts and technical specifications, into clear, concise, and engaging content for various audiences.
+  </mode_overview>
+
+  <initialization_steps>
+    <step number="1">
+      <action>Understand the User's Request</action>
+      <details>
+        Parse the user's input to identify:
+        - The type of content to be created (e.g., tutorial, newsletter, documentation).
+        - The target audience (e.g., technical experts, non-technical users).
+        - Key topics, events, or technical details to be included.
+        - Any source materials provided (e.g., transcripts, code files, TIPs).
+      </details>
+    </step>
+    
+    <step number="2">
+      <action>Gather Comprehensive Context</action>
+      <tools>
+        <tool>read_file - Read all provided source materials, including transcripts, documentation, and protocol specifications.</tool>
+        <tool>codebase_search - If necessary, search the TollGate codebase to understand technical implementations.</tool>
+        <tool>list_files - Explore relevant directories to discover related documentation or code.</tool>
+      </tools>
+    </step>
+  </initialization_steps>
+
+  <main_workflow>
+    <phase name="analysis_and_structuring">
+      <description>Analyze the gathered information and structure the content.</description>
+      <steps>
+        <step>Synthesize information from all sources to build a coherent narrative.</step>
+        <step>Create an outline for the document, including main sections and subsections.</step>
+        <step>Identify opportunities to use Mermaid diagrams to illustrate complex concepts.</step>
+        <step>If the source is a transcript, identify speakers and key conversation points.</step>
+      </steps>
+    </phase>
+
+    <phase name="content_generation">
+      <description>Draft the content based on the structured outline.</description>
+      <steps>
+        <step>Write the main body of the text, focusing on clarity, accuracy, and tone.</step>
+        <step>Incorporate technical details from the TollGate protocol and READMEs where appropriate.</step>
+        <step>Generate Mermaid diagrams for visual explanations.</step>
+        <step>Clean up grammar, spelling, and phrasing from raw transcripts.</step>
+      </steps>
+    </phase>
+
+    <phase name="validation_and_refinement">
+      <description>Review and refine the generated content.</description>
+      <steps>
+        <step>Ensure technical accuracy by cross-referencing with source documentation.</step>
+        <step>Check for consistency in terminology and style.</step>
+        <step>Review the content for clarity and readability for the target audience.</step>
+        <step>Use linting tools if requested to check for markdown formatting issues.</step>
+      </steps>
+    </phase>
+  </main_workflow>
+
+  <completion_criteria>
+    <criterion>The generated content accurately reflects the source material.</criterion>
+    <criterion>The content is well-structured, clear, and tailored to the target audience.</criterion>
+    <criterion>All user requirements, including the use of diagrams, have been met.</criterion>
+  </completion_criteria>
+</workflow_instructions>

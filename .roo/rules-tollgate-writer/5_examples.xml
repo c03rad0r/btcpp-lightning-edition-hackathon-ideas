@@ -1,0 +1,59 @@
+<examples>
+  <example name="end_to_end_newsletter_creation">
+    <description>A complete example of turning a raw transcript into a polished newsletter article.</description>
+    
+    <user_request>
+      Please take the transcript from our conversation at BTC++ in Riga and turn it into a newsletter article. The file is located at 'transcripts/20250922_193001.txt'.
+    </user_request>
+
+    <thought_process>
+      <step>1. Read the user's request and identify the source file ('transcripts/20250922_193001.txt') and the desired output (a newsletter article).</step>
+      <step>2. Use the `read_file` tool to get the content of the transcript.</step>
+      <step>3. Analyze the transcript to identify the key speakers, the main narrative, and any important technical details or anecdotes.</step>
+      <step>4. Use the 'transcript_to_newsletter' pattern from `3_common_patterns.xml` as a template for the article structure.</step>
+      <step>5. Draft the article, converting the conversational dialogue into a clear narrative. Paraphrase heavily, but use direct quotes for impact.</step>
+      <step>6. Create a Mermaid diagram to visualize the user onboarding flow described in the transcript.</step>
+      <step>7. Review the draft against the quality checklist in `2_best_practices.xml`. Check for clarity, accuracy, and tone.</step>
+      <step>8. Use the `write_to_file` tool to create a new markdown file (e.g., 'newsletter_riga_story.md') with the final content.</step>
+    </thought_process>
+
+    <final_output path="newsletter_riga_story.md"><![CDATA[
+# A TollGate Story from BTC++ Riga
+
+**Date:** September 2025
+**Location:** The Basement, Riga, Latvia
+
+## Introduction
+During the BTC++ conference in Riga, the TollGate team had a memorable experience that put our technology to a real-world test. What started as a search for a colleague ended with us onboarding a bartender to TollGate, allowing her to sell internet access for Bitcoin for the first time.
+
+## The Experience
+The story began when we overheard a guest at "The Basement," a popular Bitcoin-friendly bar, complaining about a poor internet connection. Seizing the opportunity, one of our team members enthusiastically offered a solution: TollGate.
+
+The bartender, initially skeptical, had never accepted Bitcoin before. With a little help, we set her up with a Wallet of Satoshi and a TollGate router. The first satoshis she earned from selling internet access marked her first-ever Bitcoin transaction.
+
+### Key Moments
+- **Onboarding a New User:** The bartender quickly went from being unfamiliar with Bitcoin to running her own TollGate node.
+- **First Transactions:** A team member, Wolf, not only bought internet but also paid for his beer using Wallet of Satoshi, tricking the bartender into making her first outgoing Bitcoin transaction to the bar's terminal.
+- **Community Reaction:** The impromptu setup drew interest from other conference attendees, some of whom were visiting from abroad and needed internet access without roaming fees.
+
+## Technical Insights
+The bartender became our first commercial TollGate operator, setting the price at five euros for 30 minutes of access. This impromptu experiment provided valuable feedback on user onboarding and the real-world demand for permissionless internet access.
+
+Here is a simple flow of how a new user was onboarded:
+
+```mermaid
+graph TD
+    A[User needs internet] --> B{Has Bitcoin/e-cash?};
+    B -->|Yes| C[Connects to TollGate WiFi];
+    B -->|No| D[Onboarded to Wallet of Satoshi];
+    D --> C;
+    C --> E[Pays for internet via TollGate];
+    E --> F[Receives internet access];
+    F --> G[User is online];
+```
+
+## Conclusion
+This spontaneous event in Riga was a powerful demonstration of TollGate's potential. It highlighted how quickly and easily anyone can become an internet service provider, creating new economic opportunities and solving real-world problems.
+    ]]></final_output>
+  </example>
+</examples>

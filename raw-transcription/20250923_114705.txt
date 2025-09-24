@@ -1,0 +1,61 @@
+Um, do you want to do the intro or yeah, so, uh, no DNS is a project that brings
+together, uh, the ideas of a couple of people, uh, surrounding, uh, self-sovereign, uh,
+domain names or at least like the, the methods of resolving, uh, domain names to an IP
+address and using SSL, uh, certificates for HTTPS without relying on, uh, signing authorities
+as we traditionally would. Uh, so the idea is that any person, uh, any endpub can self-publish,
+uh, a bunch of records. And this is part of a, uh, a nip that was published, a nip proposal
+that was published a while ago, but now we kind of figure out, figure out what the, the
+missing link was and that is that the person can self-publish not just an IP address, but
+they can self-publish all kinds of DNS records. So, the person that wants to be found can
+publish one event with all DNS record, you would typically tie to a domain name, uh, domain
+name you get from an authority like I can. And now they publish them themselves and there
+will be DNS servers that when queried for this endpub.Nostr or dot net or dot com or whatever
+top level domain they, uh, decide will try to resolve the, uh, Nostr message from the relays
+that contains all the records. And then if it finds it, it will return those records, uh, with
+the request, but also the created at date and the signature, meaning that whenever you get a response
+from the DNS server, you will also get the proof that this record, these records that you get
+were indeed signed by the person you are intending to reach. So without meeting, uh, from the
+final consumer side without needing to rely on, uh, uh, without needing to trust the external
+DNS server, you could still verify that the response you get is genuine. And then on top of that,
+there's the SSL stuff where, uh, along with the records, the endpub can also publish a self-signed
+certificate for that specific domain. So he will have to do this once per top level domain. So
+npub.Nostr and npub.net would result in two messages, uh, that both contain a different
+certificate that then mentions those, uh, domains again. Uh, for this to work, you would need a
+local, uh, DNS resolver, uh, because you need to, uh, be able to inject, uh, these certificates into
+your machine's certificate, certificate store. Uh, so how this would work is that if I am on a
+browser as a consumer, and I have this, uh, modified DNS server running, uh, I would type in
+npub.Nostr. My browser would reach out to the configured DNS server, which had changed to be my
+local DNS server. The DNS server will then get all the relevant Nostr, uh, events for this
+endpub. So the text record, the, the record events, uh, and the SSL certificate events,
+it will, before it responds, uh, with the records, it will insert the certificate
+into my certificate vault or certificate storage, um, depending on the OS that will be different.
+And then once that's done, it will respond with the normal DNS response, uh, response,
+which also includes the proof again. And then my browser will, uh, navigate to that IP address.
+It will use the certificate that stored in my system, and therefore I will have a, uh, HTTPS
+connection to this endpub, uh, without reaching out to any external authority.
+Um, just to add it to do at the end, please draw mermaid diagrams of all this for me. And, uh,
+I will try to understand and vet them to make sure that they make sense, uh, that will help me to
+understand the whole thing. And I'll run it by Aryan afterwards. I think this is something where
+diagrams can help a lot. One way we were thinking about how this could be applied, um, is for,
+obviously, for normal websites, uh, but it could also be, uh, done for a traveling server.
+So if you have an endpub, you can move that endpub around over different servers, servers,
+potentially even at the same time, uh, meaning if you deploy an endpub to a server,
+he could self publish whatever the IP address of that server happens to be whichever public IP address.
+If it doesn't have one, it might just be able to purchase a, uh, public IP address with a VPN
+service or, um, any kind of service that would allow you to pay some sats for maybe in a few
+minutes or an hour, uh, of access to a public IP, uh, the server would pay it, uh, give its endpub,
+and therefore the server that, um, provides the public IP can set up a reverse proxy that recognizes
+whenever, you know, when I, with, as a consumer with my browser hit his public IP,
+I will hit it with this endpub.Nostr domain, which he can then link back to the machine that
+purchased from him and basically tunnel me through, uh, to his port 80 or his port for three,
+four, four, three, uh, and that way we can set up a secure, uh, connection HTTP without even
+the destination machine needing a public IP address directly at least.
+And just another to do, uh, we should probably link the, uh, the initial implementation of such a
+VPN and of such a server because this, uh, the server could also be, um, as you are just mentioned,
+could be running behind a net and still buy an IP address. So there's an implementation of, uh,
+such a server and such a VPN, which we can link here.
+Yeah. So, uh, in, in final, that means that if all of these components work together,
+you can have a completely, uh, permissionless sovereign stack, uh, that is only bootstrap with
+e-cache, nothing else. And, uh, random number generator.
+And a random number generator.
+That's it. Sounds good.

@@ -1,0 +1,76 @@
+<common_patterns>
+  <pattern name="transcript_to_newsletter">
+    <usage>For converting a conversational transcript into a structured newsletter or blog post.</usage>
+    <template><![CDATA[
+# Event Title: A TollGate Story from [Event Name]
+
+**Date:** [Date of Event]
+**Location:** [Location of Event]
+
+## Introduction
+(Provide a brief, engaging summary of the event and the story. Set the scene for the reader.)
+
+## The Experience
+(Recount the key events from the transcript in a narrative format. Use quotes to highlight interesting moments, but paraphrase the majority of the conversation for clarity and flow.)
+
+### Key Moments
+- **Onboarding a New User:** (Describe the process and challenges).
+- **First Transactions:** (Detail the significance of the first Bitcoin/e-cash transactions).
+- **Community Reaction:** (Summarize how others at the event reacted).
+
+## Technical Insights
+(If applicable, pull out any technical details or learnings from the transcript. For example, pricing experiments, user feedback on the setup process, etc.)
+
+## Conclusion
+(Wrap up the story and provide a concluding thought or a call to action for the community.)
+    ]]></template>
+  </pattern>
+
+  <pattern name="technical_tutorial">
+    <usage>For creating a step-by-step technical guide or tutorial.</usage>
+    <template><![CDATA[
+# How to [Achieve a Specific Goal] with TollGate
+
+## Introduction
+(Briefly explain what this tutorial will cover and what the user will be able to do by the end.)
+
+## Prerequisites
+- A WiFi router running TollGate OS.
+- [Any other necessary hardware or software].
+- Basic familiarity with [a relevant concept, e.g., the command line].
+
+## Step 1: [First Action]
+(Provide a clear instruction for the first step. Include code blocks for any commands.)
+
+```bash
+# Example command
+```
+
+## Step 2: [Second Action]
+(Continue with clear, sequential steps.)
+
+## Verifying Success
+(Explain how the user can confirm that they have completed the tutorial successfully.)
+
+## Troubleshooting
+- **Common Problem:** (Describe a potential issue).
+- **Solution:** (Provide the solution).
+    ]]></template>
+  </pattern>
+
+  <pattern name="mermaid_diagram_user_flow">
+    <usage>For visualizing a user's journey or interaction with the TollGate system.</usage>
+    <template><![CDATA[
+```mermaid
+graph TD
+    A[User needs internet] --> B{Has Bitcoin/e-cash?};
+    B -->|Yes| C[Connects to TollGate WiFi];
+    B -->|No| D[Onboarded to e-cash];
+    D --> C;
+    C --> E[Pays for internet via TollGate];
+    E --> F[Receives internet access];
+    F --> G[User is online];
+```
+    ]]></template>
+  </pattern>
+</common_patterns>

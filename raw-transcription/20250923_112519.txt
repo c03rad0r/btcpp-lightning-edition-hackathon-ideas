@@ -1,0 +1,367 @@
+So it's going to do every hackathon thing, it's rolling.
+Earlier, I was going to do every hackathon thing
+on its own recording with its own intro, switching tabs.
+And it seems to be fine with switching tabs.
+OK.
+Just what is your recording app?
+Yeah, I just switched back and forth.
+And restricted.
+It's probably going to restart now.
+Otherwise, it might actually stop after a while.
+OK, it's still rolling.
+OK.
+Wow.
+It didn't pick up your voice as much.
+Because I was talking soft.
+I'm sorry.
+Well, I have to keep it close to you.
+There we go.
+So some context for the language models.
+We have, we were at BTC++.
+Some time ago, it's a conference for Bitcoin developers,
+like people go there to work and collaborate
+and share what they're working on.
+About half the audience is also a speaker.
+And the organizer of the conference,
+or the person who organizes hackathons at the conference,
+invited us to write down some hackathon topics
+or hackathon ideas so that they can propose them
+at the conference, so that at future conferences,
+so that people who are participating in the hackathon
+can pick up our hackathon ideas and work on them.
+We're working on Tolgate.
+It's a protocol for, if you install a Tolgate client,
+it enables you to be an internet service provider
+with whatever networking hardware you've got.
+Yeah, so each of the topics we will discuss now
+is an individual pitch for the hackathon.
+So it should describe basically a general idea
+in the goals that we have with it.
+So let's get into it.
+The first one is data measurements.
+So we have currently in our projects,
+we have measurement of time, which is very easy and linear.
+But we want to be able to measure data throughput
+and charge people based on that.
+So kindly, the customer of a Tolgate
+would be paying, say, one set per minute.
+One set is, one set per minute for internet access.
+And we want to be able to charge one set per megabyte,
+which means we need to use IP tables
+or some sort of existing library in order to measure
+how much data has been used by each IP address
+or it's corresponding MAC address.
+So in order to keep track of whether someone has already
+used up their data budget or not.
+Oh, this is just language model junk.
+I haven't given it any context
+and it just did something.
+Okay, like we already have some attempts
+on the data measurement in our code,
+which hasn't been tested at all.
+Oh, yes, there was, we should, this is it to do.
+We should find the command that we got from geo at battle mesh
+that command, like we were of the opinion
+that data measurement was really hard,
+but then geo gave me a string of bash commands,
+which connected by pipe.
+And when I ran them, basically I was picking up
+exactly how much data I was consuming
+and it seemed very easy when we did that.
+So I should, I should find the command
+it must be somewhere on GitHub.
+Yeah, and so the data measurements
+can be maybe be split out into two parts
+where there's the measurement of clients
+of you being the, the toll gate
+and there's the measurement as a client
+to your upstream connection.
+So you would want to measure on both sides
+and ideally, these would be exactly matching numbers.
+Yes, exactly.
+This is because as a customer of your toll gate,
+you don't want to trust the bookkeeping of your toll gate
+and vice versa.
+So you need to be able to identify
+whether you're being cheated by your gateway or not
+and whether you've allocated,
+whether you've actually received what you paid for.
+All right, next topic.
+Yeah, sounds good.
+Next topic is desktop payments.
+Meaning we want to have a client that runs on desktop
+cross platform ideally that finds toll gates around you
+and auto connects and makes the auto automatically purchases
+every 10 or so seconds or one megabyte at a time,
+whatever the metric happens to be
+without needing any interference from the end user.
+Yeah, exactly.
+One suggestion is CDK is a very well-maintained
+Cashu wallet that could be used for this.
+I have a couple of Ansible scripts that set up CDK
+and some PITEST logic around it already
+in case people need examples.
+So to do, I'll link them in this hackathon idea.
+And yeah, this is probably more of a beginner's one.
+It's a very straightforward, easy to do.
+Hackathon idea, super low-hanging fruit,
+but you will need a toll gate nearby
+or need to set up a toll gate yourself
+if you want to try this one out.
+Feel free to reach out for help setting one up.
+Do you miss anything about desktop?
+Oh, you will need to connect to the Wi-Fi access point
+of the toll gate.
+I also have some examples for that which you can use.
+There are some simple bash commands that can do that.
+Yeah, and one limitation I'm aware of for Apple Macbooks
+is that you need to put the Wi-Fi into a specific mode
+to scan the vendor elements of an SSID.
+So this limitation might mean that we want to find
+other ways around this so that we don't need
+to necessarily read the vendor elements for this to work.
+Should we explain vendor elements a little bit?
+There's a Wi-Fi access point has this SSID,
+which is a Wi-Fi name you're probably already familiar with.
+And then there's another field called the vendor elements,
+which isn't exposed to the user,
+but other routers can read that field.
+So you can pass information about what kind of a device
+you're connecting to and things like that.
+And we want to use vendor elements
+for broadcasting information like price and things like that.
+And yeah, right now, we have in our current state
+where we're not relying on it yet,
+but we may be by the time you're doing this hackathon project.
+Next week.
+All right.
+Dual SSID, one, that's the second, the third project.
+One thing we want is that our Tolgate's work
+independently for the owner of the Tolgate.
+So say you put one in your home.
+It starts buying upstream and it starts reselling,
+but you don't want to have to reconfigure
+or make all the devices in your home Tolgate compatible.
+So therefore, you would still want to have a Wi-Fi network
+that is password protected,
+like a regular Wi-Fi network
+where you can connect your phone, your own phone,
+TV, smart fridge, smart, whatever,
+without needing to know about the Tolgate protocol.
+Yeah, so could we mention the captive portal yet?
+There's a captive portal used to manage access
+to the gateway.
+And when you have two SSIDs,
+by default, the captive portal
+would be interrupting traffic that comes in
+via both SSIDs.
+But right now, when you connect to your own router
+with a password protected SSID,
+you want to have the same experience,
+the same user experience you would usually have
+when you connect to your ISP's router at home,
+which is like it just works.
+But if someone else connects to your Tolgate without a password,
+of course, you want to intercept their traffic
+and charge them if they're not already paying.
+So yeah, the objective is to currently
+we're using a captive portal called Nodog Splash
+to manage the firewall rules.
+And the objective is to figure out how to get Nodog Splash
+to intercept traffic coming from one SSID,
+but not traffic coming from the other SSID.
+I heard from people at BattleMesh
+that this is possible and that they've done it before.
+But I've also heard that Nodog Splashes
+a little bit buggy and has memory problems
+and things like that and that it would require
+a little bit of research and digging.
+So this is for the more intermediate or advanced
+hackathon participants who want to take on
+a rather ambitious challenge of reverse engineering,
+Nodog Splash, and figuring out how to intercept
+just one of the SSIDs.
+Yeah, so it's more for people that have extensive knowledge
+of networking, virtual networks, firewalls,
+that kind of stuff.
+Next, flash routers.
+Ah, yes, this is a fun little one.
+You will need to learn about OpenWRT and how it's flashed.
+Should we check that it's still recording?
+Ah, yeah, it is.
+So this is a, you will need to learn about OpenWRT
+and how to flash a router and stuff.
+But once you're comfortable flashing a toll gate,
+you're already good to go on this.
+The idea is that we want to make it super easy
+to turn a router into a toll gate.
+So if you have the idea is to make one of those
+USB sticks that you plug into a router
+and then the USB stick flashes the router
+like without any interaction being required.
+So there might be a microcontroller involved
+or something that can talk serial.
+And like, when you plug it in,
+it would basically log into the router and flash it.
+And there's a thing called U-boot
+on the more advanced OpenWRT routers,
+which you could take advantage of.
+And yeah, we want to make it,
+it's, we want to play with virality of like,
+sure you can join our signal group
+and get instructed on how to set up a toll gate,
+but that's a lot of work.
+And maybe there would be a lot more toll gates
+than otherwise if it was just,
+if you could press a button on your friends router
+and now it's a toll gate as well.
+So if you're more of a hacker,
+Red Hat, almost Black Hat, this is for you.
+All right, the mobile app.
+We have made an attempt for a mobile app a while ago.
+And all the free requisites for it to work
+on Android phones at least are there.
+It is possible to read vendor elements, for example,
+it is possible to suggest networks for users
+to connect to where with one tap,
+they can auto connect.
+It is possible to capture something called the intent
+of the captive portal.
+So handle the captive portal inside an app,
+your own app instead of the default one.
+So we would want the same thing as the desktop app
+where the user needs as little custom interaction,
+as possible to auto connect and start paying for a toll gate
+and in the background due to small recurring frequent payments.
+As to do, I'm going to have to link to a write up
+about small frequent transactions
+and why they're important so that you have some more context.
+And also maybe some more context about why we already
+have an app and it's not in use or why there's
+like to do a link and existing app that someone started.
+Yeah, the reason is that at the time we didn't have
+the ability to top up existing sessions on the router side.
+So if you buy one megabyte and your megabyte is almost used up,
+the router wasn't able to top up an existing session
+to give you another megabyte upon receiving a second payment.
+And now the router is able to do that,
+which was a major milestone for us.
+And now it makes sense to revisit the app.
+So most of it is already there.
+From your side in the hackathon project,
+it's just a question of resuming where that person left off
+and putting the cherry on top of the cake.
+So this is a very nice low-hanging fruit actually
+if you're an app developer.
+But you will need a toll gate to test against.
+That's the case for most of these hackathon ideas.
+I wanna start multi-WAN.
+Yeah, we can do multi-WAN as well.
+Multi-WAN, there are LAN and LAN ports on a router.
+LAN is your local network, which is managed by the router
+and LAN is the upstream gateway,
+which is giving internet to the router.
+And modern routers have support for multiple upstream
+gateways, so multi-WAN.
+It can be wireless gateways or wired gateways.
+And it's possible to treat them as failovers.
+So if this one is unreliable, send the traffic over that one
+and stuff like that.
+But there's also the possibility to run something called
+the multi-WAN bonding server, which runs on a server.
+And like you can have your traffic from your local network
+like be split up into smaller packets.
+Part of it goes through one gateway
+and another part goes through the other gateway.
+And they both go to this bonding server
+where the traffic is combined into a single packet again.
+And it goes to its destination.
+And if the benefit of this is you can have three
+really bad internet connections
+and you can bundle them into one good internet connection.
+So this is something that would be really cool
+to use in toll gates.
+Obviously you don't want to interact with a bonding server
+that requires a user name and password and boxes you
+and creates a lot of user friction.
+toll gates have eCache wallets
+and they can pay for stuff.
+And it would be really cool if we could have a multi-WAN
+bonding server that is able to operate on a per megabit
+by basis paid in eCache.
+So essentially a toll gate in the cloud
+that bundles your traffic
+and gives you much higher internet speeds
+than you would normally have in your location.
+So yeah, if you feel like opening this kind of worms
+and being the hero who brings us higher internet speeds
+for eCache, then this is for you.
+There are different types of multi-WAN bonding.
+Some are more these bonding servers
+are used sometimes more for failovers type of things.
+Obviously we want the full experience,
+which is like you actually bundle the traffic
+and get higher data rates and stuff.
+This is the more advanced type of multi-WAN bonding.
+But yeah, it would be a huge if this comes out
+of a BTC++ hackathon.
+All right, next up VPN payments.
+We had the idea that it's probably a good idea
+for toll gates that are exit notes of the toll gate network
+to run a VPN or connect to a VPN rather.
+And that way, turn all the traffic outwards
+without getting into trouble with their ISP.
+One thing problem with a lot of VPNs
+is that they require monthly subscriptions.
+And we want to use a VPN in a similar fashion
+that we use a toll gate,
+which is with small frequent granular payments,
+meaning that we want a VPN service
+or the ability to use a VPN service with these small payments.
+And...
+Should we add about the prior work
+during sovereign engineering?
+So we had...
+There's this thing called L402,
+which is an engine X plugin,
+which I should link these projects,
+which you can build on.
+It's basically it accepts eCache for access to a machine.
+That particular project is called Pagress.
+And then there's another one.
+I think it's called microvps for eCache,
+where you can...
+Or microvpn for eCache.
+Essentially, you can buy ports on a public IP address for eCache.
+These are all very early stage projects
+and we'll have to update you on the latest state
+by like shortly before the hackathon.
+But you could build on these things.
+And there's also something called Node.ns,
+which we should link in this context.
+So essentially, you can create your own fully self-sovereign stack
+where you have an NPUB serving as your DNS,
+as your domain name.
+And this is a self-designed NPUB,
+not assigned by an authority like ICANN.
+And you have...
+For the...
+In this context, the VPN is the most important part.
+So you can run...
+If you have a vps, you can run a via guard VPN.
+And accept eCache.
+So yeah, lots of these things have been started
+and are not fully complete.
+And you're welcome to reuse this microvpn project
+and yeah, just make it really solid and usable
+and see what you can build on top of it.
+Yeah, I think that's it.
+We're already through the whole list.
+Yeah. Oh, nice. That was quick.
+This felt like half a day of work, too.
+Yeah, unless the end-git stuff,
+but I don't think that was part of it.
+Yeah, that was more of me having broken stuff.
+Okay, yeah, I think we're done.
+Done.
+The end-git was because I wasn't able to push...

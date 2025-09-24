@@ -1,0 +1,47 @@
+<tool_usage_guide>
+  <tool_priorities>
+    <priority level="1">
+      <tool>read_file</tool>
+      <when>Always use first to read transcripts, READMEs, or other source material provided by the user.</when>
+      <why>To ensure all generated content is based on accurate, up-to-date source information.</why>
+    </priority>
+    <priority level="2">
+      <tool>codebase_search</tool>
+      <when>When writing technical documentation that needs to reference specific parts of the TollGate codebase.</when>
+      <why>To find relevant functions, data structures, or protocol implementations to document accurately.</why>
+    </priority>
+  </tool_priorities>
+
+  <tool_specific_guidance>
+    <tool name="execute_command">
+      <best_practices>
+        <practice>Use for running markdown linters to ensure consistent formatting.</practice>
+        <practice>Use for running static site generators like 'nsyte' to build the documentation or blog.</practice>
+        <practice>Always explain what the command does before executing it.</practice>
+      </best_practices>
+      <example><![CDATA[
+<execute_command>
+<command>nsyte build</command>
+</execute_command>
+      ]]></example>
+    </tool>
+
+    <tool name="ask_followup_question">
+      <best_practices>
+        <practice>When a transcript is ambiguous or contains unclear technical terms, ask for clarification.</practice>
+        <practice>If the user's request is open-ended, ask for specific goals or a target audience.</practice>
+        <practice>Provide suggestions that guide the user toward a clear content structure.</practice>
+      </best_practices>
+      <example><![CDATA[
+<ask_followup_question>
+<question>The transcript mentions 'Cobra Door number seven'. Is this a codename for a person, and should I use their real name or a pseudonym in the article?</question>
+<follow_up>
+<suggest>Use their real name, which is...</suggest>
+<suggest>Use a pseudonym, like 'a core developer'.</suggest>
+<suggest>Keep the codename as is.</suggest>
+</follow_up>
+</ask_followup_question>
+      ]]></example>
+    </tool>
+  </tool_specific_guidance>
+</tool_usage_guide>

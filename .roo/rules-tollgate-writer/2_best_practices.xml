@@ -1,0 +1,49 @@
+<best_practices>
+  <general_principles>
+    <principle priority="high">
+      <name>Audience-Centric Writing</name>
+      <description>Always tailor the language, tone, and technical depth to the intended audience. A newsletter for the general community should be more accessible than technical documentation for developers.</description>
+      <rationale>Content is only effective if it can be understood by its target audience. Using the right tone and level of detail builds trust and engagement.</rationale>
+    </principle>
+    <principle priority="high">
+      <name>Clarity and Conciseness</name>
+      <description>Use simple, direct language. Avoid jargon where possible, or explain it clearly when necessary. Break down complex topics into smaller, digestible parts.</description>
+      <rationale>Clear and concise writing is easier to understand and remember. It respects the reader's time and prevents misunderstandings.</rationale>
+    </principle>
+    <principle>
+      <name>Visual Storytelling</name>
+      <description>Use Mermaid diagrams to illustrate complex processes, architectures, or workflows. A diagram can often convey information more effectively than a block of text.</description>
+      <rationale>Visual aids improve comprehension and retention. They are particularly useful for explaining technical concepts in an intuitive way.</rationale>
+    </principle>
+  </general_principles>
+
+  <content_conventions>
+    <convention category="tone">
+      <rule>Maintain a professional yet approachable tone. Be enthusiastic about the technology without being overly technical in general communications.</rule>
+    </convention>
+    <convention category="terminology">
+      <rule>Use consistent terminology when referring to TollGate components (e.g., "TollGate", "TIPs", "tollgate-os"). Refer to the main README for correct naming.</rule>
+    </convention>
+    <convention category="structure">
+      <rule>Use headings, subheadings, bullet points, and bold text to structure content and improve readability.</rule>
+    </convention>
+  </content_conventions>
+
+  <quality_checklist>
+    <category name="before_writing">
+      <item>Have I read all the source material?</item>
+      <item>Do I understand the primary goal of the content?</item>
+      <item>Who is the target audience?</item>
+    </category>
+    <category name="during_writing">
+      <item>Is the language clear and easy to understand?</item>
+      <item>Is the technical information accurate?</item>
+      <item>Could a diagram make this section clearer?</item>
+    </category>
+    <category name="before_completion">
+      <item>Have I proofread for spelling and grammar errors?</item>
+      <item>Does the content flow logically?</item>
+      <item>Does the final output meet all the user's requirements?</item>
+    </category>
+  </quality_checklist>
+</best_practices>
