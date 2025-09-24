@@ -13,6 +13,8 @@ This document serves as a central index for all tools, projects, and resources m
 - [OpenWRT](https://github.com/openwrt) - Linux distribution for embedded devices
 - [Bitaxe](https://github.com/skot/bitaxe) - Compact Bitcoin miner
 - [GSM](https://en.wikipedia.org/wiki/GSM) - Cellular network technology
+- [ESP32](https://www.espressif.com/en/products/socs/esp32) - Low-cost microcontroller for TollGate clients
+- [TollGate OpenWRT Build System](https://github.com/OpenTollGate/tollgate-module-basic-go/blob/main/.github/workflows/build-package.yml) - The workflow that we use to build our openwrt image
 
 ### Related Projects and Libraries
 - [CDK](https://github.com/cashubtc/cdk) - Cashu development kit
@@ -24,6 +26,7 @@ This document serves as a central index for all tools, projects, and resources m
 - [noDNS](https://gitworkshop.dev/arjen@swissdash.site/no-dns) - Self-sovereign DNS alternative
 - [Kosti's Map Project](https://github.com/k0sti/nostr-location) - Nostr-based map project
 - [Hazard's `wifistr` Event](https://github.com/hzrd149/wifistr) - Nostr event for Wi-Fi location sharing
+- [ESP32 Mesh](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/esp32-mesh) - ESP32 implementation of the TollGate protocol
 
 ## 2. noDNS Project Related
 - [Nostr](https://github.com/nostr-protocol) - Decentralized social network protocol
@@ -40,3 +43,4 @@ This document serves as a central index for all tools, projects, and resources m
 - [x] Link to a write-up explaining [the importance of small, frequent transactions](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/tollgate-quaterly-reports/tree/master/elaborate/first_draft/automation_of_purchases.md)
 - [x] Create Mermaid diagrams for noDNS workflow
 - [x] Link to the initial implementations of the [VPN](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/micro-vpn-ansible) and [server](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.damus.io/paygress) components for noDNS "behind-a-NAT" use case
+- [x] Link to the ESP32 implementation of the TollGate protocol
