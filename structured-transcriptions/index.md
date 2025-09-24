@@ -38,7 +38,7 @@ This document serves as a central index for all tools, projects, and resources m
 
 ## 4. To-Do Items for Link Collection
 - [x] Find the [bash command string](https://github.com/OpenTollGate/tollgate-module-basic-go/issues/19) from Gio at battle mesh
-- [ ] Link the Ansible scripts and `pytest` examples for CDK
+- [x] Link the [Ansible scripts](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/esp32-mesh/tree/master/setup_cdk_testing.yml) and [`pytest` examples](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/esp32-mesh/tree/master/tests/python/test_ecash_functionality.py) for CDK
 - [x] Link to the [existing mobile app](https://github.com/hvmelo/tollgate_app) project
 - [x] Link to a write-up explaining [the importance of small, frequent transactions](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/tollgate-quaterly-reports/tree/master/elaborate/first_draft/automation_of_purchases.md)
 - [x] Create Mermaid diagrams for noDNS workflow
