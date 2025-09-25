@@ -140,7 +140,7 @@ This document outlines several hackathon project ideas related to the TollGate p
     -   **eCash Redemption:** The portal does not yet redeem eCash notes. This could be implemented by adapting an existing [curl request script](https://github.com/OpenTollGate/tollgate-initial/blob/main/www/cgi-bin/curl_request.sh) for the ESP32.
     -   **Protocol Compatibility:** The implementation needs to be updated to be compatible with the latest [TollGate Improvement Proposals (TIPs)](https://github.com/OpenTollGate/tollgate/tree/main/protocol).
 -   **To-Do:**
-    -   Link to the ESP32 implementation of the TollGate protocol.
+    -   Link to the [ESP32 implementation](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/esp32-mesh) of the TollGate protocol.
 
 
 ## 10. The Wi-Fi Map (Hackathon Idea)
