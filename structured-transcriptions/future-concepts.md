@@ -35,22 +35,6 @@ This document captures advanced concepts and potential future developments for t
 -   **Feasibility:** This is not as far-fetched as it sounds. There are independent owners of cell tower hardware who are not traditional ISPs; the major carriers are merely clients on their infrastructure. This presents a potential entry point for a TollGate-like model.
 -   **Status:** A "can of worms" idea, to be explored further at a later time.
 
-## 3. The Wi-Fi Map (Hackathon Idea)
-
--   **Goal:** Create a public map that shows the locations of active TollGates.
--   **Features:**
-    -   TollGates could voluntarily announce their location. Operator privacy is paramount, so this would be an opt-in feature.
-    -   The map could be a heat map, guiding users to areas with internet coverage.
--   **Technical Implementation:**
-    -   Leverage existing [Nostr](https://github.com/nostr-protocol) projects for location sharing.
-        -   **[Kosti's Map Project](https://github.com/k0sti/nostr-location):** A map that uses Nostr events to display user locations, likely using [GeoHashes](https://en.wikipedia.org/wiki/Geohash).
-        -   **[Hazard's `wifistr` Event](https://github.com/hzrd149/wifistr):** A specific Nostr event `kind` created for announcing the location of Wi-Fi networks, which already uses [GeoHashes](https://en.wikipedia.org/wiki/Geohash).
--   **Alternative Approach (App-based):**
-    -   Instead of building this functionality into the router firmware, a mobile app could be created.
-    -   The app would use the phone's GPS to discover and announce the location of nearby open Wi-Fi networks, including TollGates.
-    -   For TollGates, the app could also announce pricing information.
-    -   This is a good option for an app developer who doesn't want to work with [OpenWRT](https://github.com/openwrt) firmware.
-
-## 4. To-Dos
+## 3. To-Dos
 
 *None at this time.*

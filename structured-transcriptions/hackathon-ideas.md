@@ -134,3 +134,49 @@ This document outlines several hackathon project ideas related to the TollGate p
     -   ESP32 boards are available with [GSM](https://en.wikipedia.org/wiki/GSM) shields, allowing a SIM card to be connected for cellular backhaul.
     -   This would enable the creation of a portable, self-contained TollGate that could be deployed anywhere with a cellular signal.
 
+### Idea 8: Debian Package for TollGate
+
+-   **Current State:** The TollGate image is currently built for [OpenWRT](https://github.com/openwrt), which runs on various router architectures and the Raspberry Pi. The build system is complex and antiquated.
+-   **Goal:** Create a Debian package for TollGate to simplify installation and expand platform support.
+-   **Motivation:** A native Debian package would make it significantly easier to install TollGate on a wider range of devices, particularly single-board computers like the Raspberry Pi running Debian-based OSes.
+-   **Technical Details:**
+    -   This project would involve creating a `.deb` package.
+    -   It would require adapting the firewall management from its current [OpenWRT](https://github.com/openwrt)-specific implementation to one compatible with Debian (e.g., using `iptables` directly or other standard Debian tools).
+    -   While the [`Nodog Splash`](https://github.com/nodogsplash/nodogsplash) captive portal is known to run on Debian, other dependencies and configurations will need to be investigated and adjusted.
+-   **Complexity:** A good project for someone experienced with Debian packaging. It involves some investigation but could be a "low-hanging fruit" for the right person.
+
+### Idea 9: ESP32 Client
+
+-   **Concept:** Utilize the low-cost [ESP32](https://www.espressif.com/en/products/socs/esp32) microcontroller as a minimal, efficient TollGate client.
+-   **Motivation:** The ESP32 is extremely cheap (around $1-$3), making it an accessible hardware option for deploying TollGates. It provides a low-cost way for anyone to offer internet access in exchange for [eCash](https://github.com/cashubtc/nuts).
+-   **Current State:** The existing implementation is a basic captive portal that does not yet redeem e-cash.
+-   **Performance:**
+    -   Testing has shown the ESP32 can achieve up to 11 Mbps throughput, which is faster than some standard ISP gateways.
+    -   While not as powerful as a full router (e.g., it cannot handle Multi-WAN), it is sufficient for basic access.
+-   **GSM Integration:**
+    -   ESP32 boards are available with [GSM](https://en.wikipedia.org/wiki/GSM) shields, allowing a SIM card to be connected for cellular backhaul.
+    -   This would enable the creation of a portable, self-contained TollGate that could be deployed anywhere with a cellular signal.
+-   **Known Issues & Hackathon Enhancements:**
+    -   The captive portal does not reliably redirect DNS requests from IPv6 addresses.
+    -   The captive portal does not render correctly on all mobile devices.
+    -   **eCash Redemption:** The portal does not yet redeem eCash notes. This could be implemented by adapting an existing [curl request script](https://github.com/OpenTollGate/tollgate-initial/blob/main/www/cgi-bin/curl_request.sh) for the ESP32.
+    -   **Protocol Compatibility:** The implementation needs to be updated to be compatible with the latest [TollGate Improvement Proposals (TIPs)](https://github.com/OpenTollGate/tollgate/tree/main/protocol).
+-   **To-Do:**
+    -   Link to the ESP32 implementation of the TollGate protocol.
+
+
+## 3. The Wi-Fi Map (Hackathon Idea)
+
+-   **Goal:** Create a public map that shows the locations of active TollGates.
+-   **Features:**
+    -   TollGates could voluntarily announce their location. Operator privacy is paramount, so this would be an opt-in feature.
+    -   The map could be a heat map, guiding users to areas with internet coverage.
+-   **Technical Implementation:**
+    -   Leverage existing [Nostr](https://github.com/nostr-protocol) projects for location sharing.
+        -   **[Kosti's Map Project](https://github.com/k0sti/nostr-location):** A map that uses Nostr events to display user locations, likely using [GeoHashes](https://en.wikipedia.org/wiki/Geohash).
+        -   **[Hazard's `wifistr` Event](https://github.com/hzrd149/wifistr):** A specific Nostr event `kind` created for announcing the location of Wi-Fi networks, which already uses [GeoHashes](https://en.wikipedia.org/wiki/Geohash).
+-   **Alternative Approach (App-based):**
+    -   Instead of building this functionality into the router firmware, a mobile app could be created.
+    -   The app would use the phone's GPS to discover and announce the location of nearby open Wi-Fi networks, including TollGates.
+    -   For TollGates, the app could also announce pricing information.
+    -   This is a good option for an app developer who doesn't want to work with [OpenWRT](https://github.com/openwrt) firmware.
