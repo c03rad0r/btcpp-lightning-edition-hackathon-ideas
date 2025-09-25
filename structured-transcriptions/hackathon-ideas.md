@@ -127,28 +127,6 @@ This document outlines several hackathon project ideas related to the TollGate p
 
 -   **Concept:** Utilize the low-cost [ESP32](https://www.espressif.com/en/products/socs/esp32) microcontroller as a minimal, efficient TollGate client.
 -   **Motivation:** The ESP32 is extremely cheap (around $1-$3), making it an accessible hardware option for deploying TollGates. It provides a low-cost way for anyone to offer internet access in exchange for [eCash](https://github.com/cashubtc/nuts).
--   **Performance:**
-    -   Testing has shown the ESP32 can achieve up to 11 Mbps throughput, which is faster than some standard ISP gateways.
-    -   While not as powerful as a full router (e.g., it cannot handle Multi-WAN), it is sufficient for basic access.
--   **GSM Integration:**
-    -   ESP32 boards are available with [GSM](https://en.wikipedia.org/wiki/GSM) shields, allowing a SIM card to be connected for cellular backhaul.
-    -   This would enable the creation of a portable, self-contained TollGate that could be deployed anywhere with a cellular signal.
-
-### Idea 8: Debian Package for TollGate
-
--   **Current State:** The TollGate image is currently built for [OpenWRT](https://github.com/openwrt), which runs on various router architectures and the Raspberry Pi. The build system is complex and antiquated.
--   **Goal:** Create a Debian package for TollGate to simplify installation and expand platform support.
--   **Motivation:** A native Debian package would make it significantly easier to install TollGate on a wider range of devices, particularly single-board computers like the Raspberry Pi running Debian-based OSes.
--   **Technical Details:**
-    -   This project would involve creating a `.deb` package.
-    -   It would require adapting the firewall management from its current [OpenWRT](https://github.com/openwrt)-specific implementation to one compatible with Debian (e.g., using `iptables` directly or other standard Debian tools).
-    -   While the [`Nodog Splash`](https://github.com/nodogsplash/nodogsplash) captive portal is known to run on Debian, other dependencies and configurations will need to be investigated and adjusted.
--   **Complexity:** A good project for someone experienced with Debian packaging. It involves some investigation but could be a "low-hanging fruit" for the right person.
-
-### Idea 9: ESP32 Client
-
--   **Concept:** Utilize the low-cost [ESP32](https://www.espressif.com/en/products/socs/esp32) microcontroller as a minimal, efficient TollGate client.
--   **Motivation:** The ESP32 is extremely cheap (around $1-$3), making it an accessible hardware option for deploying TollGates. It provides a low-cost way for anyone to offer internet access in exchange for [eCash](https://github.com/cashubtc/nuts).
 -   **Current State:** The existing implementation is a basic captive portal that does not yet redeem e-cash.
 -   **Performance:**
     -   Testing has shown the ESP32 can achieve up to 11 Mbps throughput, which is faster than some standard ISP gateways.
@@ -165,7 +143,7 @@ This document outlines several hackathon project ideas related to the TollGate p
     -   Link to the ESP32 implementation of the TollGate protocol.
 
 
-## 3. The Wi-Fi Map (Hackathon Idea)
+## 10. The Wi-Fi Map (Hackathon Idea)
 
 -   **Goal:** Create a public map that shows the locations of active TollGates.
 -   **Features:**
