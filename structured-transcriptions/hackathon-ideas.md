@@ -1,23 +1,10 @@
 # Hackathon Ideas for TollGate - BTC++
 
-This document outlines several hackathon project ideas related to the TollGate protocol, as discussed at the BTC++ conference for Bitcoin developers.
-
-## 1. Introduction and Context
-
-### [BTC++ Conference](https://btcplusplus.dev/)
-- A conference for Bitcoin developers to collaborate, work, and share ongoing projects.
-- The audience is highly technical, with about half of the attendees also being speakers.
-- Organizers invited the submission of hackathon ideas for future events.
-
-### [TollGate Protocol](https://github.com/OpenTollGate/tollgate/tree/main/protocol)
-- A protocol that enables individuals to become internet service providers (ISPs) using their own networking hardware.
-- A `TollGate client` installation is required to participate.
-
-## 2. Hackathon Project Ideas
+This document outlines several hackathon project ideas related to the TollGate protocol, as discussed at the [BTC++ conference](https://btcplusplus.dev/) for Bitcoin developers.
 
 ### Idea 1: Data Measurements
 
-- **Current State:** TollGate currently measures and charges for internet access based on time (e.g., 1 satoshi per minute).
+- **Current State:** [TollGate](https://github.com/OpenTollGate/tollgate/tree/main/protocol) currently measures and charges for internet access based on time (e.g., 1 satoshi per minute).
 - **Goal:** Implement data-based measurement to charge users per megabyte (e.g., 1 satoshi per megabyte).
 - **Motivation:** Measuring data instead of time allows for maintaining persistent, low-cost connections, which is critical for use cases like the Bitaxe miner. The Bitaxe needs a constant connection to submit valuable nonces but uses very little data, making time-based billing inefficient. Data-based billing would allow the Bitaxe to earn more than it spends.
 - **Technical Details:**
@@ -143,7 +130,7 @@ This document outlines several hackathon project ideas related to the TollGate p
     -   Link to the [ESP32 implementation](https://gitworkshop.dev/npub1c03rad0r6q833vh57kyd3ndu2jry30nkr0wepqfpsm05vq7he25slryrnw/relay.ngit.dev/esp32-mesh) of the TollGate protocol.
 
 
-## 10. The Wi-Fi Map (Hackathon Idea)
+### 10. The Wi-Fi Map (Hackathon Idea)
 
 -   **Goal:** Create a public map that shows the locations of active TollGates.
 -   **Features:**
