@@ -2,6 +2,9 @@
 
 This document outlines several hackathon project ideas related to the TollGate protocol, as discussed at the [BTC++ conference](https://btcplusplus.dev/) for Bitcoin developers.
 
+Feel free to reach out to us in the [signal group](https://signal.group/#CjQKIFUj7wFVxIbHjujYAWGTKeMIvi1DdVYk2Zem3uNlmIwWEhAiFlw7arUvnitB1V0_cTaA) or in person at the BTC++ lightning eddition.
+
+
 ### Idea 1: Data Measurements
 
 - **Current State:** [TollGate](https://github.com/OpenTollGate/tollgate/tree/main/protocol) currently measures and charges for internet access based on time (e.g., 1 satoshi per minute).
